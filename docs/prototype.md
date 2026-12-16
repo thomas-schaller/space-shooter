@@ -1,0 +1,28 @@
+# Prototype V0.1
+
+## Backlog progressif
+
+- [x] Initialiser la configuration et une scène statique.
+- [ ] Créer Player.tscn avec CharacterBody2D et Sprite2D ; configurer InputMap clavier et manette ; déplacement borné à l'écran.
+- [ ] Créer Projectile.tscn ; instancier au niveau du Marker2D ; cadence et nettoyage hors écran.
+- [ ] Créer Enemy.tscn ; déplacement automatique et apparition périodique.
+- [ ] Configurer couches et masques ; un impact détruit ennemi et projectile.
+- [ ] Gérer les PV du joueur ; collision détruit l'ennemi et retire des PV.
+- [ ] Relier la jauge de vie au signal de changement des PV.
+- [ ] Créer HealthPickup.tscn ; soin plafonné aux PV maximum.
+- [ ] Game over et redémarrage.
+- [ ] Tester clavier, manette et équilibrage.
+
+## Valeurs provisoires
+
+Vitesse joueur 375 px/s, projectile 700 px/s, ennemi 150 px/s. Tir toutes les 0,2 s, ennemi toutes les 2 s. Vie 100 PV, dégâts 20 PV, soin 25 PV, bonus toutes les 10 s.
+
+## Architecture cible
+
+Scènes indépendantes Player, Enemy, Projectile, HealthPickup et HUD, assemblées dans Game. Scripts GDScript typés à côté des scènes. Pas de framework ni d'architecture hexagonale imposée. Les dossiers seront créés au fur et à mesure.
+
+Couches physiques prévues : 1 Player, 2 Enemy, 3 PlayerProjectile, 4 HealthPickup. Les masques seront configurés lors des étapes de collision.
+
+## Validation
+
+Chaque étape doit être exécutable avec F5. Vérifier les comportements attendus avant de passer à la suivante. Aucun tir ennemi, bonus d'arme, scénario, deuxième joueur ou réseau dans cette version.
