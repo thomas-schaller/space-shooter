@@ -1,16 +1,17 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://d33wxiiako2ix"]
 
-[ext_resource type="Texture2D" path="res://assets/ships/player.svg" id="1"]
+[ext_resource type="Texture2D" uid="uid://c2bbl5tl5ob2q" path="res://assets/ships/player.svg" id="1"]
 
-[node name="Game" type="Node2D"]
+[node name="Game" type="Node2D" unique_id=480320603]
 
-[node name="PlayerPreview" type="Sprite2D" parent="."]
-position = Vector2(180, 360)
+[node name="PlayerPreview" type="Sprite2D" parent="." unique_id=980051161]
+position = Vector2(660.00006, 497.00006)
+rotation = -1.5665196
 texture = ExtResource("1")
 
-[node name="HUD" type="CanvasLayer" parent="."]
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1544390104]
 
-[node name="Title" type="Label" parent="HUD"]
+[node name="Title" type="Label" parent="HUD" unique_id=853559404]
 offset_left = 24.0
 offset_top = 24.0
 text = "Space Shooter - Prototype V0.1"
