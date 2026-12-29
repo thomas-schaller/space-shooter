@@ -1,9 +1,11 @@
 extends Area2D
 
 # The visual and collision rectangle both fit inside these bounds.
+const Player = preload("res://scenes/player/player.gd")
 const HALF_SIZE: Vector2 = Vector2(28.0, 28.0)
 
 @export_range(1.0, 2000.0) var speed: float = 150.0
+@export_range(1, 1000) var contact_damage: int = 20
 
 
 func spawn_at_top() -> void:
@@ -20,3 +22,11 @@ func _physics_process(delta: float) -> void:
 	global_position += Vector2.DOWN * speed * delta
 	if global_position.y - HALF_SIZE.y > get_viewport_rect().end.y:
 		queue_free()
+
+
+func _on_body_entered(body: Node2D) -> void:
+	if is_queued_for_deletion() or body.is_queued_for_deletion():
+		return
+	if body is Player and body.health > 0:
+		queue_free()
+		body.take_damage(contact_damage)
