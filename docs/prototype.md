@@ -5,7 +5,7 @@
 - [x] Initialiser la configuration et une scène statique.
 - [x] Créer Player.tscn avec CharacterBody2D et Sprite2D ; configurer InputMap clavier et manette ; déplacement borné à l'écran.
 - [x] Créer Projectile.tscn ; instancier au niveau du Marker2D ; cadence et nettoyage hors écran.
-- [ ] Créer Enemy.tscn ; déplacement automatique et apparition périodique.
+- [x] Créer Enemy.tscn ; déplacement automatique et apparition périodique.
 - [ ] Configurer couches et masques ; un impact détruit ennemi et projectile.
 - [ ] Gérer les PV du joueur ; collision détruit l'ennemi et retire des PV.
 - [ ] Relier la jauge de vie au signal de changement des PV.
@@ -40,3 +40,15 @@ Validation manuelle : F5, mouvements dans les huit directions, arrêt au relâch
 ## Étape 3 — Tir
 
 Maintenir Espace ou le bouton sud de la manette pour tirer. Marker2D indique le point de départ ; Timer limite la cadence. Les projectiles sont des Area2D indépendantes du joueur, déplacées vers le haut et supprimées hors écran. Les collisions avec les ennemis restent hors périmètre.
+
+## Étape 4 — Apparition et déplacement des ennemis
+
+- La scène Enemy est une Area2D indépendante, avec un visuel rouge provisoire orienté vers le bas et une forme de collision sur la couche 2.
+- EnemySpawnTimer, dans Game, démarre automatiquement et émet timeout toutes les 2 secondes. Game instancie un ennemi par signal.
+- Chaque ennemi apparaît juste au-dessus de l’écran, à une abscisse aléatoire comprise dans les limites visibles en tenant compte de sa largeur.
+- Les ennemis descendent à 150 px/s en utilisant delta et sont supprimés lorsqu’ils ont entièrement dépassé le bas de l’écran.
+- La vitesse se règle sur Enemy et la fréquence sur EnemySpawnTimer, dans l’inspecteur. Aucun tir ennemi, impact ni dégât n’est encore géré.
+
+Validation manuelle : F5, vérifier des apparitions régulières à des abscisses variées, la descente verticale et les suppressions en bas. Vérifier également que le déplacement et les tirs du joueur restent fonctionnels.
+
+Test automatisé : `godot --headless --path . --script res://tests/enemy_spawn_test.gd`.
