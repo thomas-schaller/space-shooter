@@ -4,12 +4,14 @@ Prototype pédagogique de shoot ’em up spatial 2D sous Godot 4, en GDScript ty
 
 ## Démarrage
 
-Importer `project.godot` dans Godot puis lancer avec F5. La scène initiale permet de déplacer le vaisseau.
+Importer `project.godot` dans Godot puis lancer avec F5. La scène initiale permet de déplacer le vaisseau et tirer.
 
 ## Commandes
 
 - Clavier : flèches directionnelles ou ZQSD (AZERTY) / WASD (QWERTY).
 - Manette : stick gauche ou croix directionnelle.
+
+- Tir : Espace ou bouton sud de la manette (A / Croix), maintien pour tir continu.
 
 Le vaisseau reste orienté vers le haut et ne peut pas sortir de l'écran.
 
@@ -19,6 +21,7 @@ Après avoir importé le projet dans Godot :
 
 ```bash
 godot --headless --path . --script res://tests/player_movement_test.gd
+godot --headless --path . --script res://tests/player_shooting_test.gd
 ```
 
 ## Objectif

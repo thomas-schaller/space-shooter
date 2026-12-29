@@ -4,7 +4,7 @@
 
 - [x] Initialiser la configuration et une scène statique.
 - [x] Créer Player.tscn avec CharacterBody2D et Sprite2D ; configurer InputMap clavier et manette ; déplacement borné à l'écran.
-- [ ] Créer Projectile.tscn ; instancier au niveau du Marker2D ; cadence et nettoyage hors écran.
+- [x] Créer Projectile.tscn ; instancier au niveau du Marker2D ; cadence et nettoyage hors écran.
 - [ ] Créer Enemy.tscn ; déplacement automatique et apparition périodique.
 - [ ] Configurer couches et masques ; un impact détruit ennemi et projectile.
 - [ ] Gérer les PV du joueur ; collision détruit l'ennemi et retire des PV.
@@ -36,3 +36,7 @@ Chaque étape doit être exécutable avec F5. Vérifier les comportements attend
 - Le sprite entier reste dans la zone visible ; le vaisseau garde son orientation vers le haut. Les tirs de la prochaine étape seront orientés selon cette direction.
 
 Validation manuelle : F5, mouvements dans les huit directions, arrêt au relâchement, quatre bords de la fenêtre, stick analogique et croix directionnelle.
+
+## Étape 3 — Tir
+
+Maintenir Espace ou le bouton sud de la manette pour tirer. Marker2D indique le point de départ ; Timer limite la cadence. Les projectiles sont des Area2D indépendantes du joueur, déplacées vers le haut et supprimées hors écran. Les collisions avec les ennemis restent hors périmètre.
