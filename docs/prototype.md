@@ -6,7 +6,7 @@
 - [x] Créer Player.tscn avec CharacterBody2D et Sprite2D ; configurer InputMap clavier et manette ; déplacement borné à l'écran.
 - [x] Créer Projectile.tscn ; instancier au niveau du Marker2D ; cadence et nettoyage hors écran.
 - [x] Créer Enemy.tscn ; déplacement automatique et apparition périodique.
-- [ ] Configurer couches et masques ; un impact détruit ennemi et projectile.
+- [x] Configurer couches et masques ; un impact détruit ennemi et projectile.
 - [ ] Gérer les PV du joueur ; collision détruit l'ennemi et retire des PV.
 - [ ] Relier la jauge de vie au signal de changement des PV.
 - [ ] Créer HealthPickup.tscn ; soin plafonné aux PV maximum.
@@ -52,3 +52,20 @@ Maintenir Espace ou le bouton sud de la manette pour tirer. Marker2D indique le 
 Validation manuelle : F5, vérifier des apparitions régulières à des abscisses variées, la descente verticale et les suppressions en bas. Vérifier également que le déplacement et les tirs du joueur restent fonctionnels.
 
 Test automatisé : `godot --headless --path . --script res://tests/enemy_spawn_test.gd`.
+
+## Étape 5 — Collisions entre projectiles et ennemis
+
+| Entité | Couche (numéro) | Masque |
+|---|---|---|
+| Player | 1 | Aucun |
+| Enemy | 2 | Aucun |
+| PlayerProjectile | 3 | Enemy (2) |
+| HealthPickup (réservée) | 4 | Non défini |
+
+Les couches sont nommées dans project.godot. Une Area2D Projectile surveille uniquement la couche Enemy et reçoit le signal area_entered. Elle détruit l'ennemi et elle-même via queue_free(). Si plusieurs signaux surviennent pendant le même pas physique, les gardes is_queued_for_deletion() empêchent qu'un projectile détruise plusieurs ennemis ou qu'un ennemi déjà détruit consomme un autre projectile.
+
+Les ennemis n'effectuent pas de détection à cette étape ; ils restent détectables par les projectiles. Les projectiles ne sont pas eux-mêmes détectables par les Area2D. Le joueur ne peut pas être touché par ses propres tirs et les ennemis peuvent se croiser sans effet. Aucun dégât au joueur, score, explosion ou effet sonore n'est encore géré.
+
+Validation manuelle : F5, viser un ennemi et vérifier sa disparition ainsi que celle du projectile. Les ennemis non touchés poursuivent leur descente.
+
+Test automatisé : `godot --headless --path . --script res://tests/projectile_collision_test.gd`.

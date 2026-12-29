@@ -4,7 +4,7 @@ Prototype pédagogique de shoot ’em up spatial 2D sous Godot 4, en GDScript ty
 
 ## Démarrage
 
-Importer `project.godot` dans Godot puis lancer avec F5. La scène initiale permet de déplacer le vaisseau et tirer. Des ennemis traversent désormais l’écran de haut en bas toutes les deux secondes, sans collision pour le moment.
+Importer `project.godot` dans Godot puis lancer avec F5. La scène initiale permet de déplacer le vaisseau et tirer. Des ennemis traversent désormais l’écran de haut en bas toutes les deux secondes, et sont détruits lorsqu’un projectile les touche. Le joueur ne subit pas encore de dégâts.
 
 ## Commandes
 
@@ -23,6 +23,7 @@ Après avoir importé le projet dans Godot :
 godot --headless --path . --script res://tests/player_movement_test.gd
 godot --headless --path . --script res://tests/player_shooting_test.gd
 godot --headless --path . --script res://tests/enemy_spawn_test.gd
+godot --headless --path . --script res://tests/projectile_collision_test.gd
 ```
 
 ## Objectif
