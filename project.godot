@@ -54,6 +54,13 @@ fire={
 "events": [Object(InputEventKey,"physical_keycode":32), Object(InputEventJoypadButton,"device":-1,"button_index":0)]
 }
 
+[layer_names]
+
+2d_physics/layer_1="Player"
+2d_physics/layer_2="Enemy"
+2d_physics/layer_3="PlayerProjectile"
+2d_physics/layer_4="HealthPickup"
+
 [rendering]
 
 renderer/rendering_method="gl_compatibility"
