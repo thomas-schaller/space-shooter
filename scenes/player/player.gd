@@ -61,3 +61,13 @@ func take_damage(amount: int) -> void:
 	if health == 0:
 		died.emit()
 		queue_free()
+
+
+func heal(amount: int) -> void:
+	if amount <= 0 or health <= 0 or is_queued_for_deletion():
+		return
+	var next_health: int = mini(max_health, health + amount)
+	if next_health == health:
+		return
+	health = next_health
+	health_changed.emit(health, max_health)

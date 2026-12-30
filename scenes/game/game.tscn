@@ -4,22 +4,26 @@
 
 [ext_resource type="Script" path="res://scenes/game/game.gd" id="2"]
 
+[ext_resource type="PackedScene" path="res://scenes/hud/hud.tscn" id="3"]
+
 [node name="Game" type="Node2D" unique_id=480320603]
 script = ExtResource("2")
 
 [node name="Player" parent="." instance=ExtResource("1")]
 position = Vector2(660.00006, 497.00006)
 
-[node name="HUD" type="CanvasLayer" parent="." unique_id=1544390104]
-
-[node name="Title" type="Label" parent="HUD" unique_id=853559404]
-offset_left = 24.0
-offset_top = 24.0
-text = "Space Shooter - Prototype V0.1"
+[node name="HUD" parent="." instance=ExtResource("3")]
 
 [node name="EnemySpawnTimer" type="Timer" parent="."]
 process_callback = 0
 wait_time = 2.0
 autostart = true
+
+[node name="HealthPickupSpawnTimer" type="Timer" parent="."]
+process_callback = 0
+wait_time = 10.0
+autostart = true
+
+[connection signal="timeout" from="HealthPickupSpawnTimer" to="." method="_on_health_pickup_spawn_timer_timeout"]
 
 [connection signal="timeout" from="EnemySpawnTimer" to="." method="_on_enemy_spawn_timer_timeout"]

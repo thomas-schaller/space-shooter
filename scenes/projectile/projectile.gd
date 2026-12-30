@@ -1,5 +1,7 @@
 extends Area2D
 
+const Enemy = preload("res://scenes/enemy/enemy.gd")
+
 @export var speed: float = 700.0
 
 func _physics_process(delta: float) -> void:
@@ -12,7 +14,7 @@ func _physics_process(delta: float) -> void:
 func _on_area_entered(area: Area2D) -> void:
 	if is_queued_for_deletion() or area.is_queued_for_deletion():
 		return
-	if not area.is_in_group("enemies"):
+	if not area is Enemy:
 		return
-	area.queue_free()
+	area.destroy()
 	queue_free()

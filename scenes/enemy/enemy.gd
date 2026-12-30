@@ -1,5 +1,8 @@
 extends Area2D
 
+signal destroyed
+signal escaped
+
 # The visual and collision rectangle both fit inside these bounds.
 const Player = preload("res://scenes/player/player.gd")
 const HALF_SIZE: Vector2 = Vector2(28.0, 28.0)
@@ -19,9 +22,19 @@ func spawn_at_top() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if is_queued_for_deletion():
+		return
 	global_position += Vector2.DOWN * speed * delta
 	if global_position.y - HALF_SIZE.y > get_viewport_rect().end.y:
 		queue_free()
+		escaped.emit()
+
+
+func destroy() -> void:
+	if is_queued_for_deletion():
+		return
+	queue_free()
+	destroyed.emit()
 
 
 func _on_body_entered(body: Node2D) -> void:

@@ -4,7 +4,7 @@ Prototype pédagogique de shoot ’em up spatial 2D sous Godot 4, en GDScript ty
 
 ## Démarrage
 
-Importer `project.godot` dans Godot puis lancer avec F5. La scène initiale permet de déplacer le vaisseau et tirer. Des ennemis traversent désormais l’écran de haut en bas toutes les deux secondes, et sont détruits lorsqu’un projectile les touche. Le joueur démarre avec 100 PV, perd 20 PV par collision avec un ennemi et disparaît à 0 PV. La jauge de vie et le redémarrage seront ajoutés aux étapes suivantes.
+Importer `project.godot` dans Godot puis lancer avec F5. La scène initiale permet de déplacer le vaisseau et tirer. Des ennemis traversent désormais l’écran de haut en bas toutes les deux secondes, et sont détruits lorsqu’un projectile les touche. Le joueur démarre avec 100 PV, perd 20 PV par collision avec un ennemi et disparaît à 0 PV. Le HUD affiche les PV dans une jauge et un compteur, mis à jour à chaque dégât. Une boîte de soin verte apparaît toutes les dix secondes : la récupérer rend 25 PV, sans dépasser le maximum. Elle est consommée même à pleine vie. À zéro PV, le panneau Game Over apparaît et les apparitions s’arrêtent. Rejouer démarre une nouvelle partie à 100 PV.
 
 ## Commandes
 
@@ -12,12 +12,25 @@ Importer `project.godot` dans Godot puis lancer avec F5. La scène initiale perm
 - Manette : stick gauche ou croix directionnelle.
 
 - Tir : Espace ou bouton sud de la manette (A / Croix), maintien pour tir continu.
+- Rejouer après Game Over : Entrée, Entrée numérique, Espace, bouton sud de la manette ou clic sur Rejouer.
 
 Le vaisseau reste orienté vers le haut et ne peut pas sortir de l'écran.
 
+## Score
+
+Détruire un ennemi par un tir rapporte 100 points. Un ennemi entièrement sorti par le bas retire 50 points, sans descendre sous zéro. Un contact avec le joueur ne rapporte pas de points. Le HUD et le Game Over affichent le score et le meilleur score atteint.
+
+Le record est conservé entre les sessions dans `user://high_score.cfg` (dossier de données utilisateur Godot), et ne baisse pas si le score courant diminue. Rejouer remet le score à zéro en conservant le record.
+
 ## Test automatisé
 
-Après avoir importé le projet dans Godot :
+Exécuter toutes les suites, avec des sauvegardes isolées du record personnel :
+
+```bash
+bash tests/run_tests.sh
+```
+
+Après avoir importé le projet dans Godot, les suites peuvent aussi être lancées individuellement :
 
 ```bash
 godot --headless --path . --script res://tests/player_movement_test.gd
@@ -25,6 +38,10 @@ godot --headless --path . --script res://tests/player_shooting_test.gd
 godot --headless --path . --script res://tests/enemy_spawn_test.gd
 godot --headless --path . --script res://tests/projectile_collision_test.gd
 godot --headless --path . --script res://tests/player_health_test.gd
+godot --headless --path . --script res://tests/hud_health_test.gd
+godot --headless --path . --script res://tests/health_pickup_test.gd
+godot --headless --path . --script res://tests/game_over_test.gd
+godot --headless --path . --script res://tests/score_test.gd
 ```
 
 ## Objectif
@@ -32,3 +49,9 @@ godot --headless --path . --script res://tests/player_health_test.gd
 Apprendre Godot progressivement : déplacement clavier/manette, tirs, ennemis, collisions, vie et bonus de soin. Voir [le backlog](docs/prototype.md).
 
 Le scénario, les armes multiples, le deuxième joueur et le réseau sont hors périmètre initial.
+
+## Décisions et suivi
+
+Les décisions sont consignées dans [les ADR](docs/adr/README.md). Les étapes restantes sont suivies par les [tickets GitHub](https://github.com/thomas-schaller/space-shooter/issues).
+
+Le [bilan de validation](docs/validation.md) distingue les contrôles automatisés, les essais utilisateur confirmés et les essais matériels restant à réaliser.
