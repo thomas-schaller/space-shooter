@@ -1,0 +1,18 @@
+extends Area2D
+
+@export var speed: float = 700.0
+
+func _physics_process(delta: float) -> void:
+	position += Vector2.UP * speed * delta
+	if global_position.y + 12.0 < get_viewport_rect().position.y:
+		queue_free()
+
+
+# Physics may report several overlaps before queue_free() is processed.
+func _on_area_entered(area: Area2D) -> void:
+	if is_queued_for_deletion() or area.is_queued_for_deletion():
+		return
+	if not area.is_in_group("enemies"):
+		return
+	area.queue_free()
+	queue_free()
