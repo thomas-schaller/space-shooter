@@ -63,17 +63,18 @@ func run_tests() -> void:
 	Input.action_release("move_up")
 	Input.action_release("move_right")
 
-	var screen: Rect2 = player.get_viewport_rect()
-	for corner: Vector2 in [Vector2(-50, -50), Vector2(1500, -50),
-			Vector2(-50, 900), Vector2(1500, 900)]:
+	var screen: Rect2 = game.world_bounds
+	for corner: Vector2 in [screen.position - Vector2(50, 50), Vector2(screen.end.x + 50, screen.position.y - 50),
+			Vector2(screen.position.x - 50, screen.end.y + 50), screen.end + Vector2(50, 50)]:
 		player.position = corner
 		await step()
 		var bounds: Rect2 = sprite.global_transform * sprite.get_rect()
-		check(screen.grow(0.01).encloses(bounds), "Sprite leaves screen: " + str(bounds))
+		check(bounds.position.y >= screen.position.y - 0.01 and bounds.end.y <= screen.end.y + 0.01,
+			"Sprite leaves vertical world limits: " + str(bounds))
 		check(is_equal_approx(sprite.rotation, -1.5665196), "Ship orientation changed")
 
 	game.queue_free()
 	await process_frame
 	if failures == 0:
-		print("PASS: player movement, input bindings, speed, screen bounds, orientation")
+		print("PASS: player movement, input bindings, speed, world bounds, orientation")
 	quit(0 if failures == 0 else 1)

@@ -1,12 +1,19 @@
 extends Area2D
 
+const ViewBounds = preload("res://scripts/view_bounds.gd")
+var exit_y: float
+
 const Enemy = preload("res://scenes/enemy/enemy.gd")
 
 @export var speed: float = 700.0
 
+func _ready() -> void:
+	exit_y = ViewBounds.visible_world_rect(self).position.y
+
+
 func _physics_process(delta: float) -> void:
 	position += Vector2.UP * speed * delta
-	if global_position.y + 12.0 < get_viewport_rect().position.y:
+	if global_position.y + 12.0 < exit_y:
 		queue_free()
 
 

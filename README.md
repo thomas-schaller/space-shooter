@@ -14,11 +14,13 @@ Importer `project.godot` dans Godot puis lancer avec F5. La scène initiale perm
 - Tir : Espace ou bouton sud de la manette (A / Croix), maintien pour tir continu.
 - Rejouer après Game Over : Entrée, Entrée numérique, Espace, bouton sud de la manette ou clic sur Rejouer.
 
-Le vaisseau reste orienté vers le haut et ne peut pas sortir de l'écran.
+Le vaisseau reste orienté vers le haut. Il évolue dans une bande de 1440 unités de hauteur, illimitée horizontalement, plus grande que la vue. Lorsqu’il atteint les 20 % extérieurs de l’écran, la caméra accompagne son déplacement : le fond étoilé défile en sens inverse et le HUD reste fixe. En haut et en bas, le vaisseau et la caméra restent bornés. À gauche et à droite, le déplacement se poursuit sans limite ni téléportation ; le décor étoilé se répète et la caméra suit sans transition.
+
+Les ennemis et soins apparaissent au-dessus de la vue courante. Les ennemis ne coûtent des points qu’une fois entièrement sortis par le bas de toute la zone jouable, même s’ils ont déjà quitté la vue. Les soins conservent leur ligne de sortie d’apparition ; déplacer la caméra ne provoque pas de pénalité à lui seul. La hauteur et la largeur du motif étoilé se règlent dans `Game.world_size`, le seuil dans `Camera.edge_margin`.
 
 ## Score
 
-Détruire un ennemi par un tir rapporte 100 points. Un ennemi entièrement sorti par le bas retire 50 points, sans descendre sous zéro. Un contact avec le joueur ne rapporte pas de points. Le HUD et le Game Over affichent le score et le meilleur score atteint.
+Détruire un ennemi par un tir rapporte 100 points. Un ennemi entièrement sorti par le bas de la zone accessible au joueur retire 50 points, sans descendre sous zéro. Un contact avec le joueur ne rapporte pas de points. Le HUD et le Game Over affichent le score et le meilleur score atteint.
 
 Le record est conservé entre les sessions dans `user://high_score.cfg` (dossier de données utilisateur Godot), et ne baisse pas si le score courant diminue. Rejouer remet le score à zéro en conservant le record.
 
@@ -42,6 +44,8 @@ godot --headless --path . --script res://tests/hud_health_test.gd
 godot --headless --path . --script res://tests/health_pickup_test.gd
 godot --headless --path . --script res://tests/game_over_test.gd
 godot --headless --path . --script res://tests/score_test.gd
+godot --headless --path . --script res://tests/camera_scroll_test.gd
+godot --headless --path . --script res://tests/world_wrap_test.gd
 ```
 
 ## Objectif

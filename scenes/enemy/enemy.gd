@@ -4,6 +4,10 @@ signal destroyed
 signal escaped
 
 # The visual and collision rectangle both fit inside these bounds.
+const ViewBounds = preload("res://scripts/view_bounds.gd")
+var exit_y: float
+var play_bounds: Rect2
+
 const Player = preload("res://scenes/player/player.gd")
 const HALF_SIZE: Vector2 = Vector2(28.0, 28.0)
 
@@ -11,8 +15,13 @@ const HALF_SIZE: Vector2 = Vector2(28.0, 28.0)
 @export_range(1, 1000) var contact_damage: int = 20
 
 
+func _ready() -> void:
+	exit_y = play_bounds.end.y if play_bounds.has_area() else ViewBounds.visible_world_rect(self).end.y
+
+
 func spawn_at_top() -> void:
-	var screen: Rect2 = get_viewport_rect()
+	var screen: Rect2 = ViewBounds.visible_world_rect(self)
+	exit_y = play_bounds.end.y if play_bounds.has_area() else screen.end.y
 	var min_x: float = screen.position.x + HALF_SIZE.x
 	var max_x: float = screen.end.x - HALF_SIZE.x
 	var spawn_x: float = screen.get_center().x
@@ -25,7 +34,7 @@ func _physics_process(delta: float) -> void:
 	if is_queued_for_deletion():
 		return
 	global_position += Vector2.DOWN * speed * delta
-	if global_position.y - HALF_SIZE.y > get_viewport_rect().end.y:
+	if global_position.y - HALF_SIZE.y > exit_y:
 		queue_free()
 		escaped.emit()
 

@@ -80,7 +80,7 @@ func run_tests() -> void:
 	await process_frame
 
 	enemy = spawn_enemy(game, Vector2(150, 0))
-	var bottom: float = enemy.get_viewport_rect().end.y
+	var bottom: float = game.world_bounds.end.y
 	enemy.position.y = bottom + 10
 	await step(2)
 	check(game.score == 200, "Partially visible enemy has no penalty")
