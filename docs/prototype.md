@@ -128,3 +128,25 @@ Suivi : [ticket #10](https://github.com/thomas-schaller/space-shooter/issues/10)
 Exécuter `bash tests/run_tests.sh` pour toutes les suites et la vérification interprocessus du record, sans toucher aux données personnelles. Voir [le bilan](validation.md) pour les résultats et les essais manuels restant ouverts dans le ticket #9.
 
 Le score a été essayé et confirmé fonctionnel par l’utilisateur avant publication sur GitHub.
+
+## Évolution après v0.1.0 — Caméra aux bords
+
+Implémentation locale : monde de 2560 × 1440, fond étoilé, défilement lorsque le vaisseau atteint les marges de 20 % de la vue, HUD fixe et limites du monde. Les apparitions utilisent la vue en coordonnées monde. Les lignes de sortie des entités sont fixées à leur création pour que la caméra ne génère pas de fausses sorties. Caméra et décor survivent au Game Over et sont réinitialisés à Rejouer.
+
+Suivi : [ticket #12](https://github.com/thomas-schaller/space-shooter/issues/12). Décision : [ADR-0006](adr/0006-camera-et-espace-de-jeu.md).
+
+Validation F5 : se déplacer vers les quatre bords, observer le défilement des étoiles en sens inverse et l’arrêt aux limites ; revenir en arrière, tirer et récupérer un soin après déplacement ; vérifier HUD fixe, score et redémarrage. Vérifier également le défilement à la manette et après redimensionnement de la fenêtre.
+
+## Précision du déplacement — Passage horizontal et pénalités
+
+La correction du [ticket #13](https://github.com/thomas-schaller/space-shooter/issues/13) remplace deux règles de l’évolution caméra : un ennemi ne retire des points qu’après sortie complète du bas de world_bounds, et le vaisseau franchissant une limite latérale réapparaît de l’autre côté. La caméra saute avec lui, le HUD reste fixe et seules les limites haute/basse bloquent encore le joueur. Les soins gardent leur trajet précédent.
+
+Décision : [ADR-0007](adr/0007-monde-cyclique-et-sortie.md). Test : `world_wrap_test.gd`. Essai F5 : maintenir gauche/droite, vérifier le retour opposé et le suivi de caméra, puis suivre un ennemi au bas du monde pour contrôler la pénalité.
+
+## Précision suivante — Continuité horizontale
+
+L’utilisateur demande un déplacement sans transition, plutôt qu’une réapparition sur le bord opposé. Le [ticket #14](https://github.com/thomas-schaller/space-shooter/issues/14) remplace donc le modulo horizontal du ticket #13 : coordonnées X libres pour joueur et caméra, fond étoilé répété dans les deux sens, limites verticales et pénalité basse inchangées. Décision : [ADR-0008](adr/0008-defilement-horizontal-continu.md).
+
+Validation F5 : maintenir gauche plusieurs dizaines de secondes puis inverser à droite, vérifier l’absence de saut du vaisseau, de la caméra et du décor. Tester tirs, soins, Game Over et Rejouer après ce déplacement.
+
+Le déplacement continu et la nouvelle limite de pénalité ont été essayés et confirmés fonctionnels par l’utilisateur avant publication.

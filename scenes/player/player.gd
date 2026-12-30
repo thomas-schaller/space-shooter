@@ -6,6 +6,7 @@ signal died
 @export var speed: float = 375.0
 @export_range(1, 1000) var max_health: int = 100
 
+var movement_bounds: Rect2
 var health: int
 
 
@@ -29,19 +30,18 @@ func _physics_process(_delta: float) -> void:
 	)
 	velocity = direction * speed
 	move_and_slide()
-	keep_inside_screen()
+	keep_inside_world()
 	if Input.is_action_pressed("fire") and fire_timer.is_stopped():
 		fire()
 
 
-func keep_inside_screen() -> void:
-	var screen: Rect2 = get_viewport_rect()
+func keep_inside_world() -> void:
+	var screen: Rect2 = movement_bounds if movement_bounds.has_area() else get_viewport_rect()
 	var sprite_bounds: Rect2 = sprite.transform * sprite.get_rect()
-	# Keep the entire sprite visible, not just its origin.
-	position = position.clamp(
-		screen.position - sprite_bounds.position,
-		screen.end - sprite_bounds.end
-	)
+	var minimum: Vector2 = screen.position - sprite_bounds.position
+	var maximum: Vector2 = screen.end - sprite_bounds.end
+	position.y = clampf(position.y, minimum.y, maximum.y)
+
 
 func fire() -> void:
 	if health <= 0:

@@ -1,5 +1,8 @@
 extends Area2D
 
+const ViewBounds = preload("res://scripts/view_bounds.gd")
+var exit_y: float
+
 const Player = preload("res://scenes/player/player.gd")
 const HALF_SIZE: Vector2 = Vector2(18.0, 18.0)
 
@@ -7,8 +10,13 @@ const HALF_SIZE: Vector2 = Vector2(18.0, 18.0)
 @export_range(1, 1000) var heal_amount: int = 25
 
 
+func _ready() -> void:
+	exit_y = ViewBounds.visible_world_rect(self).end.y
+
+
 func spawn_at_top() -> void:
-	var screen: Rect2 = get_viewport_rect()
+	var screen: Rect2 = ViewBounds.visible_world_rect(self)
+	exit_y = screen.end.y
 	var min_x: float = screen.position.x + HALF_SIZE.x
 	var max_x: float = screen.end.x - HALF_SIZE.x
 	var spawn_x: float = screen.get_center().x
@@ -19,7 +27,7 @@ func spawn_at_top() -> void:
 
 func _physics_process(delta: float) -> void:
 	global_position += Vector2.DOWN * speed * delta
-	if global_position.y - HALF_SIZE.y > get_viewport_rect().end.y:
+	if global_position.y - HALF_SIZE.y > exit_y:
 		queue_free()
 
 

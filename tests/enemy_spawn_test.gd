@@ -54,12 +54,12 @@ func run_tests() -> void:
 		"Enemy movement must respect configured speed")
 	timer.stop()
 
-	enemy.global_position.y = screen.end.y + 10.0
+	enemy.global_position.y = game.world_bounds.end.y + 10.0
 	await step(2)
 	check(is_instance_valid(enemy), "Enemy was removed while partially visible")
-	enemy.global_position.y = screen.end.y + 29.0
+	enemy.global_position.y = game.world_bounds.end.y + 29.0
 	await step(2)
-	check(not is_instance_valid(enemy), "Enemy must be removed after leaving the viewport")
+	check(not is_instance_valid(enemy), "Enemy must be removed after leaving the playable world")
 
 	# Check several independent random spawn positions.
 	var positions: Array[float] = []

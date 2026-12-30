@@ -4,6 +4,9 @@ const ENEMY_SCENE: PackedScene = preload("res://scenes/enemy/enemy.tscn")
 const HEALTH_PICKUP_SCENE: PackedScene = preload("res://scenes/health_pickup/health_pickup.tscn")
 const HighScoreStore = preload("res://scripts/high_score_store.gd")
 
+@export var world_size: Vector2 = Vector2(2560, 1440)
+var world_bounds: Rect2
+
 @export_range(1, 10000) var kill_points: int = 100
 @export_range(1, 10000) var escape_penalty: int = 50
 @export var high_score_path: String = "user://high_score.cfg"
@@ -20,6 +23,15 @@ const Enemy = preload("res://scenes/enemy/enemy.gd")
 
 
 func _ready() -> void:
+	var view: Rect2 = get_viewport_rect()
+	var size: Vector2 = world_size.max(view.size)
+	world_bounds = Rect2(view.get_center() - size / 2.0, size)
+	$Player.movement_bounds = world_bounds
+	$Camera.world_bounds = world_bounds
+	$Camera.target = $Player
+	$Camera.global_position = view.get_center()
+	$Camera.force_update_scroll()
+	$Background.configure(world_bounds)
 	high_score_store = HighScoreStore.new(high_score_path)
 	high_score = high_score_store.load_score()
 	$HUD.update_score(score, high_score)
@@ -33,6 +45,7 @@ func _on_enemy_spawn_timer_timeout() -> void:
 	if game_over:
 		return
 	var enemy: Enemy = ENEMY_SCENE.instantiate()
+	enemy.play_bounds = world_bounds
 	enemy.destroyed.connect(_on_enemy_destroyed)
 	enemy.escaped.connect(_on_enemy_escaped)
 	add_child(enemy)
@@ -55,7 +68,8 @@ func _on_player_died() -> void:
 	$HealthPickupSpawnTimer.stop()
 	# Only the entities owned by this round are removed; the HUD remains active.
 	for child in get_children():
-		if child is Node2D:
+		if child is CharacterBody2D or child.is_in_group("enemies") \
+			or child.is_in_group("health_pickups") or child.is_in_group("player_projectiles"):
 			child.set_physics_process(false)
 			child.queue_free()
 	$HUD.show_game_over()
