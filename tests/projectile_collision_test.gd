@@ -102,11 +102,11 @@ func run_tests() -> void:
 	check(is_instance_valid(pickup), "Projectiles must ignore the pickup layer")
 	await clean_up(game)
 
-	# Enemies can cross one another and the player without collision effects.
+	# Enemies can cross one another without collision effects.
 	game = create_game()
 	player = game.get_node("Player")
-	first = spawn(ENEMY, game, player.position)
-	second = spawn(ENEMY, game, player.position)
+	first = spawn(ENEMY, game, player.position + Vector2(150, 0))
+	second = spawn(ENEMY, game, player.position + Vector2(150, 0))
 	await step(5)
 	check(is_instance_valid(first) and is_instance_valid(second) and is_instance_valid(player),
 		"Enemy overlaps must not cause destruction at this stage")

@@ -7,7 +7,7 @@
 - [x] Créer Projectile.tscn ; instancier au niveau du Marker2D ; cadence et nettoyage hors écran.
 - [x] Créer Enemy.tscn ; déplacement automatique et apparition périodique.
 - [x] Configurer couches et masques ; un impact détruit ennemi et projectile.
-- [ ] Gérer les PV du joueur ; collision détruit l'ennemi et retire des PV.
+- [x] Gérer les PV du joueur ; collision détruit l'ennemi et retire des PV.
 - [ ] Relier la jauge de vie au signal de changement des PV.
 - [ ] Créer HealthPickup.tscn ; soin plafonné aux PV maximum.
 - [ ] Game over et redémarrage.
@@ -69,3 +69,17 @@ Les ennemis n'effectuent pas de détection à cette étape ; ils restent détect
 Validation manuelle : F5, viser un ennemi et vérifier sa disparition ainsi que celle du projectile. Les ennemis non touchés poursuivent leur descente.
 
 Test automatisé : `godot --headless --path . --script res://tests/projectile_collision_test.gd`.
+
+## Étape 6 — Points de vie et dégâts de collision
+
+- Player commence avec max_health (100 PV par défaut). take_damage(amount) ignore les dégâts négatifs ou nuls et borne les PV à zéro.
+- Enemy détecte les CharacterBody2D de la couche Player via body_entered. Un contact avec le joueur détruit l'ennemi et retire contact_damage PV (20 par défaut). Les ennemis se traversent toujours entre eux.
+- Un ennemi déjà en attente de suppression ne peut plus infliger de dégâts. Si un impact de projectile et une collision avec le joueur interviennent pendant le même pas physique, le premier événement traité consomme l'ennemi.
+- Aucune invulnérabilité temporaire : chaque ennemi distinct peut infliger ses propres dégâts, même pendant le même pas physique.
+- Le signal health_changed(current_health, maximum_health) est émis à chaque changement effectif. La future HUD pourra lire health et max_health à son initialisation, puis s'abonner à ce signal.
+- À zéro PV, le signal died est émis une seule fois et le joueur est supprimé. Les ennemis continuent d'apparaître jusqu'à l'implémentation du game over (étape 9).
+- max_health et contact_damage sont configurables dans l'inspecteur. La jauge et les soins ne sont pas encore implémentés.
+
+Validation manuelle : F5, laisser cinq ennemis toucher le joueur. Chaque ennemi disparaît au contact ; après la cinquième collision, le joueur disparaît. Les PV intermédiaires sont contrôlés par les tests automatisés en attendant la jauge.
+
+Test automatisé : `godot --headless --path . --script res://tests/player_health_test.gd`.
