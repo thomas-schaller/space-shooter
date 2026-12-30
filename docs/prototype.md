@@ -8,10 +8,11 @@
 - [x] Créer Enemy.tscn ; déplacement automatique et apparition périodique.
 - [x] Configurer couches et masques ; un impact détruit ennemi et projectile.
 - [x] Gérer les PV du joueur ; collision détruit l'ennemi et retire des PV.
-- [ ] Relier la jauge de vie au signal de changement des PV.
-- [ ] Créer HealthPickup.tscn ; soin plafonné aux PV maximum.
-- [ ] Game over et redémarrage.
-- [ ] Tester clavier, manette et équilibrage.
+- [x] Relier la jauge de vie au signal de changement des PV.
+- [x] Créer HealthPickup.tscn ; soin plafonné aux PV maximum.
+- [x] Game over et redémarrage.
+- [x] Ajouter score et record persistant (extension demandée).
+- [ ] Finaliser les essais matériels, la persistance du record après relance et l’équilibrage.
 
 ## Valeurs provisoires
 
@@ -83,3 +84,47 @@ Test automatisé : `godot --headless --path . --script res://tests/projectile_co
 Validation manuelle : F5, laisser cinq ennemis toucher le joueur. Chaque ennemi disparaît au contact ; après la cinquième collision, le joueur disparaît. Les PV intermédiaires sont contrôlés par les tests automatisés en attendant la jauge.
 
 Test automatisé : `godot --headless --path . --script res://tests/player_health_test.gd`.
+
+## Étape 7 — HUD et jauge de vie
+
+HUD est une scène CanvasLayer indépendante. Game connecte health_changed à update_health et transmet les PV initiaux dans son _ready, après initialisation des enfants. Le HUD affiche une ProgressBar et un compteur numérique en haut à gauche. À la mort, il conserve 0 PV même après suppression du joueur.
+
+Test automatisé : `godot --headless --path . --script res://tests/hud_health_test.gd`.
+Validation manuelle à effectuer : F5, vérifier 100/100 au départ, puis 80, 60, 40, 20 et 0 après cinq contacts ; vérifier la lisibilité à différentes tailles de fenêtre.
+
+## Tickets de la suite
+
+- [#6 — HUD et jauge](https://github.com/thomas-schaller/space-shooter/issues/6) : implémenté localement, validation visuelle confirmée par l’utilisateur ; intégration à faire.
+- [#7 — Bonus de soin](https://github.com/thomas-schaller/space-shooter/issues/7).
+- [#8 — Game Over et redémarrage](https://github.com/thomas-schaller/space-shooter/issues/8).
+- [#9 — Validation clavier, manette et équilibrage](https://github.com/thomas-schaller/space-shooter/issues/9).
+
+## Étape 8 — Bonus de soin
+
+Une boîte verte à croix blanche apparaît toutes les dix secondes à une abscisse aléatoire, descend à 120 px/s et disparaît hors écran. Le joueur la consomme au contact et récupère 25 PV, plafonnés à son maximum. Le bonus est consommé même à pleine vie ; un joueur mort ne peut pas le récupérer. Les projectiles et ennemis l’ignorent. Le HUD suit les soins via health_changed.
+
+Décision : [ADR-0003](adr/0003-bonus-de-soin.md). Suivi : [ticket #7](https://github.com/thomas-schaller/space-shooter/issues/7), implémentation locale, intégration et validation visuelle à faire.
+
+Test : `godot --headless --path . --script res://tests/health_pickup_test.gd`.
+Validation F5 : perdre des PV, récupérer un bonus et contrôler le gain de 25 PV, puis le plafond au maximum. Vérifier la consommation à pleine vie et la disparition hors écran. Depuis l’étape 9, les apparitions s’arrêtent à la mort.
+
+## Étape 9 — Game Over et redémarrage
+
+À zéro PV, Game arrête les deux timers et supprime les entités de la partie. Le HUD conserve zéro et affiche un panneau Game Over centré. Rejouer recharge Game avec 100 PV, les timers réinitialisés et un terrain vide. Le bouton reçoit le focus et accepte Entrée, Entrée numérique, Espace, le bouton sud de la manette (A / Croix) et le clic.
+
+Décision : [ADR-0004](adr/0004-cycle-de-partie.md). Suivi : [ticket #8](https://github.com/thomas-schaller/space-shooter/issues/8), implémentation locale, intégration et validation visuelle à faire. Les soins de l’étape 8 ont été essayés et confirmés fonctionnels par l’utilisateur.
+
+Test : `godot --headless --path . --script res://tests/game_over_test.gd`.
+Validation F5 : mourir, contrôler le panneau et l’absence de nouvelles entités, rejouer au clavier, à la souris puis à la manette, vérifier 100 PV et répéter plusieurs parties. La validation matérielle de la manette reste à effectuer.
+
+## Score et record
+
+Extension demandée après validation utilisateur du Game Over et du redémarrage : +100 points par ennemi détruit par un tir, −50 par ennemi entièrement sorti par le bas, minimum zéro. Aucun point lors d’un contact joueur ou du nettoyage Game Over. Le record représente le maximum atteint et persiste entre sessions ; le score courant repart de zéro à chaque partie.
+
+Suivi : [ticket #10](https://github.com/thomas-schaller/space-shooter/issues/10). Décision : [ADR-0005](adr/0005-score-et-record.md).
+
+## Validation finale
+
+Exécuter `bash tests/run_tests.sh` pour toutes les suites et la vérification interprocessus du record, sans toucher aux données personnelles. Voir [le bilan](validation.md) pour les résultats et les essais manuels restant ouverts dans le ticket #9.
+
+Le score a été essayé et confirmé fonctionnel par l’utilisateur avant publication sur GitHub.
