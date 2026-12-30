@@ -3,7 +3,7 @@
 ## Backlog progressif
 
 - [x] Initialiser la configuration et une scène statique.
-- [ ] Créer Player.tscn avec CharacterBody2D et Sprite2D ; configurer InputMap clavier et manette ; déplacement borné à l'écran.
+- [x] Créer Player.tscn avec CharacterBody2D et Sprite2D ; configurer InputMap clavier et manette ; déplacement borné à l'écran.
 - [ ] Créer Projectile.tscn ; instancier au niveau du Marker2D ; cadence et nettoyage hors écran.
 - [ ] Créer Enemy.tscn ; déplacement automatique et apparition périodique.
 - [ ] Configurer couches et masques ; un impact détruit ennemi et projectile.
@@ -26,3 +26,13 @@ Couches physiques prévues : 1 Player, 2 Enemy, 3 PlayerProjectile, 4 HealthPick
 ## Validation
 
 Chaque étape doit être exécutable avec F5. Vérifier les comportements attendus avant de passer à la suivante. Aucun tir ennemi, bonus d'arme, scénario, deuxième joueur ou réseau dans cette version.
+
+## Étape 2 — Déplacement
+
+- Une scène Player réutilisable avec un CharacterBody2D, un Sprite2D et un CollisionShape2D.
+- Les actions InputMap regroupent clavier et manette. Les flèches et les touches physiques WASD (ZQSD sur AZERTY) sont reconnues.
+- Input.get_vector limite la longueur du vecteur à 1 : les diagonales ne sont pas plus rapides.
+- Le déplacement utilise la vitesse en pixels par seconde et move_and_slide dans _physics_process.
+- Le sprite entier reste dans la zone visible ; le vaisseau garde son orientation vers le haut. Les tirs de la prochaine étape seront orientés selon cette direction.
+
+Validation manuelle : F5, mouvements dans les huit directions, arrêt au relâchement, quatre bords de la fenêtre, stick analogique et croix directionnelle.
