@@ -27,8 +27,15 @@ func run_test() -> void:
 	shot.global_position.y = -30
 	await physics_frame
 	await physics_frame
+	if not is_instance_valid(shot):
+		push_error("Projectile must survive outside camera")
+		quit(1)
+		return
+	shot.global_position.y = game.world_bounds.position.y - 13
+	await physics_frame
+	await physics_frame
 	if is_instance_valid(shot):
-		push_error("Projectile must be removed outside screen")
+		push_error("Projectile must be removed outside world")
 		quit(1)
 		return
 	print("PASS: projectile spawn, movement and cleanup")
