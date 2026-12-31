@@ -1,7 +1,7 @@
 extends SceneTree
 
 const EnemyScene = preload("res://scenes/enemy/enemy.tscn")
-const ProjectileScene = preload("res://scenes/enemy_projectile/enemy_projectile.tscn")
+const PlayerScene = preload("res://scenes/player/player.tscn")
 
 func _initialize() -> void:
 	call_deferred("run_tests")
@@ -28,6 +28,16 @@ func run_tests() -> void:
 	enemy._on_fire_timer_timeout()
 	if get_nodes_in_group("enemy_projectiles").size() != 1:
 		push_error("Offscreen enemy fired")
+		quit(1)
+		return
+	var player = PlayerScene.instantiate()
+	root.add_child(player)
+	player.set_physics_process(false)
+	var initial_health: int = player.health
+	shot._on_body_entered(player)
+	shot._on_body_entered(player)
+	if player.health != initial_health - 10 or not shot.is_queued_for_deletion():
+		push_error("Projectile must damage once and disappear")
 		quit(1)
 		return
 	quit(0)
