@@ -10,3 +10,4 @@ Chaque décision durable reçoit un numéro stable, une date, un statut, un cont
 - [ADR-0006 — Caméra aux bords et espace de jeu étendu](0006-camera-et-espace-de-jeu.md) : évolution après v0.1.0, ticket #12.
 - [ADR-0007 — Passage horizontal cyclique et sortie du monde](0007-monde-cyclique-et-sortie.md) : précise et remplace les limites de l’ADR-0006, ticket #13.
 - [ADR-0008 — Défilement horizontal continu](0008-defilement-horizontal-continu.md) : remplace le saut horizontal de l’ADR-0007, ticket #14.
+- [ADR-0009 — Indicateurs d’ennemis hors écran](0009-indicateurs-ennemis-hors-ecran.md) : décision acceptée, implémentation à réaliser.
