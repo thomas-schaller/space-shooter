@@ -6,6 +6,12 @@ const HighScoreStore = preload("res://scripts/high_score_store.gd")
 
 @export var world_size: Vector2 = Vector2(2560, 1440)
 var world_bounds: Rect2
+@export_range(56.0, 100000.0) var enemy_spawn_width: float = 2560.0
+@export_range(1.0, 2000.0) var enemy_min_speed: float = 75.0
+@export_range(1.0, 2000.0) var enemy_max_speed: float = 250.0
+@export_range(0.1, 60.0) var enemy_min_fire_interval: float = 1.0
+@export_range(0.1, 60.0) var enemy_max_fire_interval: float = 4.0
+var enemy_rng := RandomNumberGenerator.new()
 
 @export_range(1, 10000) var kill_points: int = 100
 @export_range(1, 10000) var escape_penalty: int = 50
@@ -46,10 +52,12 @@ func _on_enemy_spawn_timer_timeout() -> void:
 		return
 	var enemy: Enemy = ENEMY_SCENE.instantiate()
 	enemy.play_bounds = world_bounds
+	enemy.speed = enemy_rng.randf_range(minf(enemy_min_speed, enemy_max_speed), maxf(enemy_min_speed, enemy_max_speed))
+	enemy.fire_interval = enemy_rng.randf_range(minf(enemy_min_fire_interval, enemy_max_fire_interval), maxf(enemy_min_fire_interval, enemy_max_fire_interval))
 	enemy.destroyed.connect(_on_enemy_destroyed)
 	enemy.escaped.connect(_on_enemy_escaped)
 	add_child(enemy)
-	enemy.spawn_at_top()
+	enemy.spawn_at_top($Player.global_position.x, enemy_spawn_width, enemy_rng)
 
 
 func _on_health_pickup_spawn_timer_timeout() -> void:

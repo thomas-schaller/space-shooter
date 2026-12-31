@@ -71,9 +71,9 @@ func run_tests() -> void:
 	check(view.position.x > 0 and view.position.y > 0, "Test view must have a world offset")
 	game._on_enemy_spawn_timer_timeout()
 	var enemy: Area2D = get_nodes_in_group("enemies").back()
-	check(enemy.position.x >= view.position.x + 28 and enemy.position.x <= view.end.x - 28,
-		"Enemy must spawn in visible horizontal range")
-	check(is_equal_approx(enemy.position.y, view.position.y - 28), "Enemy above actual camera view")
+	check(absf(enemy.position.x - player.global_position.x) <= 1280.0,
+		"Enemy must spawn around player")
+	check(is_equal_approx(enemy.position.y, game.world_bounds.position.y - 28), "Enemy above world top")
 	game._on_health_pickup_spawn_timer_timeout()
 	var pickup: Area2D = get_nodes_in_group("health_pickups").back()
 	check(pickup.position.x >= view.position.x + 18 and pickup.position.x <= view.end.x - 18,

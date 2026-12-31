@@ -13,3 +13,5 @@ Chaque décision durable reçoit un numéro stable, une date, un statut, un cont
 - [ADR-0009 — Indicateurs d’ennemis hors écran](0009-indicateurs-ennemis-hors-ecran.md) : implémenté, ticket #16.
 
 - [ADR-0010 — Tirs ennemis](0010-tirs-ennemis.md) : ticket #18.
+
+- [ADR-0011 — Génération spatiale et variabilité des ennemis](0011-generation-ennemis.md) : ticket #20.
