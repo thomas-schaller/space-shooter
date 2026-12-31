@@ -13,6 +13,7 @@ func update_health(current_health: int, maximum_health: int) -> void:
 
 
 func show_game_over() -> void:
+	$OffscreenEnemyIndicators.hide()
 	$GameOver.show()
 	$GameOver/Panel/Content/RestartButton.grab_focus.call_deferred()
 
