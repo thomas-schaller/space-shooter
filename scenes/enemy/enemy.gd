@@ -3,6 +3,8 @@ extends Area2D
 signal destroyed
 signal escaped
 
+const EnemyProjectileScene = preload("res://scenes/enemy_projectile/enemy_projectile.tscn")
+
 # The visual and collision rectangle both fit inside these bounds.
 const ViewBounds = preload("res://scripts/view_bounds.gd")
 var exit_y: float
@@ -52,3 +54,14 @@ func _on_body_entered(body: Node2D) -> void:
 	if body is Player and body.health > 0:
 		queue_free()
 		body.take_damage(contact_damage)
+
+
+func _on_fire_timer_timeout() -> void:
+	if is_queued_for_deletion():
+		return
+	var screen: Rect2 = ViewBounds.visible_world_rect(self)
+	if not screen.has_point(global_position):
+		return
+	var projectile = EnemyProjectileScene.instantiate()
+	get_parent().add_child(projectile)
+	projectile.global_position = $Muzzle.global_position

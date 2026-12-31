@@ -69,7 +69,8 @@ func _on_player_died() -> void:
 	# Only the entities owned by this round are removed; the HUD remains active.
 	for child in get_children():
 		if child is CharacterBody2D or child.is_in_group("enemies") \
-			or child.is_in_group("health_pickups") or child.is_in_group("player_projectiles"):
+			or child.is_in_group("health_pickups") or child.is_in_group("player_projectiles") \
+			or child.is_in_group("enemy_projectiles"):
 			child.set_physics_process(false)
 			child.queue_free()
 	$HUD.show_game_over()

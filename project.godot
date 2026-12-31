@@ -343,6 +343,7 @@ fire={
 2d_physics/layer_2="Enemy"
 2d_physics/layer_3="PlayerProjectile"
 2d_physics/layer_4="HealthPickup"
+2d_physics/layer_5="EnemyProjectile"
 
 [rendering]
 
