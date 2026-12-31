@@ -14,22 +14,20 @@ const Player = preload("res://scenes/player/player.gd")
 const HALF_SIZE: Vector2 = Vector2(28.0, 28.0)
 
 @export_range(1.0, 2000.0) var speed: float = 150.0
+@export_range(0.1, 60.0) var fire_interval: float = 2.0
 @export_range(1, 1000) var contact_damage: int = 20
 
 
 func _ready() -> void:
+	$FireTimer.start(fire_interval)
 	exit_y = play_bounds.end.y if play_bounds.has_area() else ViewBounds.visible_world_rect(self).end.y
 
 
-func spawn_at_top() -> void:
-	var screen: Rect2 = ViewBounds.visible_world_rect(self)
-	exit_y = play_bounds.end.y if play_bounds.has_area() else screen.end.y
-	var min_x: float = screen.position.x + HALF_SIZE.x
-	var max_x: float = screen.end.x - HALF_SIZE.x
-	var spawn_x: float = screen.get_center().x
-	if min_x <= max_x:
-		spawn_x = randf_range(min_x, max_x)
-	global_position = Vector2(spawn_x, screen.position.y - HALF_SIZE.y)
+func spawn_at_top(center_x: float, spawn_width: float, rng: RandomNumberGenerator) -> void:
+	var bounds: Rect2 = play_bounds if play_bounds.has_area() else ViewBounds.visible_world_rect(self)
+	exit_y = bounds.end.y
+	var half_width: float = maxf(0.0, spawn_width / 2.0 - HALF_SIZE.x)
+	global_position = Vector2(rng.randf_range(center_x - half_width, center_x + half_width), bounds.position.y - HALF_SIZE.y)
 
 
 func _physics_process(delta: float) -> void:
