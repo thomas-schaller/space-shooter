@@ -100,6 +100,9 @@ func run_tests() -> void:
 	projectile.position = view.get_center()
 	projectile.play_bounds = game.world_bounds
 	game.add_child(projectile)
+	player.position.y = game.world_bounds.end.y - 100
+	await step()
+	view = ViewBounds.visible_world_rect(game)
 	projectile.position.y = view.position.y - 20
 	await step()
 	check(is_instance_valid(projectile), "Projectile survives outside camera")
