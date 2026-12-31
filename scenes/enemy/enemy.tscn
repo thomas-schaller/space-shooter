@@ -21,4 +21,13 @@ polygon = PackedVector2Array(-6, -6, 6, -6, 0, 13)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_enemy")
 
+[node name="Muzzle" type="Marker2D" parent="."]
+position = Vector2(0, 38)
+
+[node name="FireTimer" type="Timer" parent="."]
+wait_time = 2.0
+autostart = true
+process_callback = 0
+
+[connection signal="timeout" from="FireTimer" to="." method="_on_fire_timer_timeout"]
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
