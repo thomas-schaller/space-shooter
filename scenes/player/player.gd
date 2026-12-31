@@ -47,6 +47,7 @@ func fire() -> void:
 	if health <= 0:
 		return
 	var projectile: Node2D = PROJECTILE_SCENE.instantiate()
+	projectile.play_bounds = movement_bounds
 	get_parent().add_child(projectile)
 	projectile.global_position = muzzle.global_position
 	fire_timer.start(fire_interval)
