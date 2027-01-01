@@ -39,3 +39,7 @@ Les commandes clavier sont configurables individuellement, y compris le tir, ave
 ## Conséquences et validation
 
 Le mode solo reste compatible avec les ADR précédentes ; le cycle de partie ADR-0004 est adapté uniquement en coopération. Tests automatisés : entrées indépendantes, réanimation (rayon, durée, interruption, invulnérabilité, répétition), fin de partie, séparation/fusion, indicateurs, score partagé, et non-régression solo. Recette manuelle : AZERTY/QWERTY, deux manettes, combinaison clavier/manette, lisibilité des deux vues et redémarrage. Le réseau nécessite une décision ultérieure sur l'autorité et la synchronisation.
+
+### Diagnostic des commandes
+
+Le menu avertit des limitations matérielles du clavier partagé (ghosting/rollover). Un mode de test affiche les actions réellement détectées pour chaque joueur avec les affectations courantes, sans lancer de partie. Échap ou le bouton termine le test. Les tests synthétiques vérifient les actions simultanées et leur relâchement ; seul un essai physique peut confirmer les combinaisons supportées par un clavier donné.
