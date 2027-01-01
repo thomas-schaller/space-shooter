@@ -11,6 +11,8 @@ Le prototype dispose d'une simulation solo, d'un monde horizontal continu et d'u
 
 Solution C : livrer la coopération locale avant le réseau. Une seule simulation, des entrées distinctes par joueur, un seul World2D partagé par les vues. En local, caméra commune lorsque les joueurs sont proches, séparation verticale (deux vues côte à côte) lorsqu'ils s'éloignent, fusion lorsqu'ils se rapprochent. En réseau, chaque joueur dispose d'un écran entier : aucune séparation locale. Le transport réseau est hors périmètre de cette livraison.
 
+Lorsque l'écran est séparé, la vue de gauche appartient toujours au joueur dont le vaisseau a la plus petite coordonnée X dans le monde, et celle de droite à l'autre joueur. Si les vaisseaux se croisent horizontalement alors que la séparation reste active, les vues échangent leur côté sans changer de joueur : caméra, HUD, flèches et soins restent associés à leur propriétaire. À égalité exacte de X, le dernier ordre horizontal est conservé (J1 à gauche par défaut en l'absence d'ordre précédent). Les seuils de séparation/fusion restent inchangés.
+
 Les commandes clavier sont configurables individuellement, y compris le tir, avec persistance et détection de conflits. Les manettes sont affectées à un joueur distinct. Une flèche identifiant le partenaire (J1/J2), de couleur distincte des ennemis, apparaît lorsqu'il est hors écran, sans distance affichée ; si le partenaire est neutralisé, elle devient orange. Les indicateurs ennemis restent rouges et propres à chaque vue.
 
 ### Réanimation (paramètres validés)

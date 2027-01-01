@@ -69,9 +69,49 @@ func run_tests() -> void:
 	second.position.x = 100
 	camera.update_views()
 	check(not camera.split, "Merge after approaching")
-	second.position.y = 1100
+	second.position.y = 1000
 	camera.update_views()
 	check(camera.split, "Vertical distance also splits")
+	# A predominantly vertical separation lets the players cross X without merging.
+	first.position.x = 200
+	camera.update_views()
+	check(camera.split and camera.screens[1].position.x == 0.0
+		and camera.screens[1].end.x == camera.screens[0].position.x,
+		"Crossing while split places J2 left and J1 right")
+	check(camera.textures[1].position == camera.screens[1].position
+		and camera.textures[0].position == camera.screens[0].position,
+		"Rendered panels follow player order")
+	check(camera.views[0].has_point(first.position) and camera.views[1].has_point(second.position),
+		"Swapping panels preserves player camera ownership")
+	check(camera.divider_x() == camera.screens[0].position.x, "Divider stays centered")
+	# Equal X keeps the existing order instead of arbitrarily changing the two sides.
+	first.position.x = second.position.x
+	camera.update_views()
+	check(camera.screens[1].position.x == 0.0, "Equal X preserves previous order")
+	# Merge, cross, then separate again with J1 to the right.
+	first.position = Vector2(100, 400)
+	second.position = Vector2(0, 400)
+	camera.update_views()
+	check(not camera.split, "Close players merge after crossing")
+	first.position.x = 1000
+	camera.update_views()
+	check(camera.split and camera.screens[1].position.x == 0.0,
+		"New split uses actual horizontal order")
+	var reversed_marker: Dictionary = overlay.partner_marker(0, camera.views[0], camera.screens[0])
+	check(reversed_marker["label"] == "J2" and reversed_marker["point"].x < camera.screens[0].position.x,
+		"J1 right panel points left toward J2")
+	reversed_marker = overlay.partner_marker(1, camera.views[1], camera.screens[1])
+	check(reversed_marker["label"] == "J1" and reversed_marker["point"].x >= camera.screens[1].end.x,
+		"J2 left panel points right toward J1")
+	game._on_health_pickup_spawn_timer_timeout()
+	var pickup = get_nodes_in_group("health_pickups").back()
+	check(camera.views[0].position.x <= pickup.position.x
+		and pickup.position.x <= camera.views[0].end.x,
+		"J1 pickup still spawns in J1 view after swapping panels")
+	pickup.queue_free()
+	first.position.x = -1000
+	camera.update_views()
+	check(camera.screens[0].position.x == 0.0, "Crossing back restores J1 on the left")
 	second.position = first.position + Vector2(75, 0)
 	first.take_damage(100)
 	check(first.health == 0 and not game.game_over, "Single death leaves round active")

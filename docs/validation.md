@@ -54,3 +54,8 @@ L’utilisateur a confirmé le fonctionnement du déplacement horizontal continu
 Godot 4.8 headless : exécuter `bash tests/run_tests.sh`. La suite `local_coop_test.gd` couvre les commandes indépendantes (clavier et affectation logique des manettes), la persistance des touches, les deux vues partageant le World2D, l'hystérésis, la séparation sur les deux axes, les flèches partenaire, le score, les paramètres de réanimation, la fin de partie et le redémarrage coopératif.
 
 Recette manuelle restant à réaliser : démarrage par le menu, clavier partagé AZERTY et QWERTY, modification puis relance, clavier/manette et deux manettes physiques, écran partagé et séparé à différentes tailles, étoiles et triangles rouges dans chaque vue, flèche orange du partenaire neutralisé, sauvetage sous le feu, reprise puis Game Over. Aucun essai visuel ou matériel n'est déclaré validé par les contrôles headless.
+
+
+### Ordre spatial des vues coopératives
+
+Contrôler la séparation avec J1 à gauche puis J2 à gauche ; conserver une distance verticale suffisante et croiser les vaisseaux horizontalement : les vues et leurs HUD doivent échanger de côté. À X égal, le dernier ordre doit rester stable. Rapprocher les joueurs pour fusionner, puis les écarter dans l'ordre inverse. Vérifier la ligne de séparation, les flèches de partenaire et l'apparition de soins dans la vue du joueur correspondant. La suite `local_coop_test.gd` couvre ces règles en headless ; la recette graphique reste à faire.
