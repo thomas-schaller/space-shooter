@@ -42,7 +42,8 @@ func _draw() -> void:
 				draw_string(font, pos + Vector2(-10, -38), "J%d" % (j + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 14, color)
 		draw_string(font, panel.position + Vector2(24, 76), "Score : %d  |  Record : %d" % [game.score, game.high_score], HORIZONTAL_ALIGNMENT_LEFT, -1, 17)
 	if camera.split:
-		draw_line(Vector2(camera.screens[1].position.x, 0), Vector2(camera.screens[1].position.x, camera.screens[1].size.y), Color(0.65, 0.75, 0.85), 3.0)
+		var divider: float = camera.divider_x()
+		draw_line(Vector2(divider, 0), Vector2(divider, camera.screens[0].size.y), Color(0.65, 0.75, 0.85), 3.0)
 
 func draw_marker(point: Vector2, panel: Rect2, color: Color, caption: String = "") -> void:
 	var marker := Markers.project_marker(point, panel)
