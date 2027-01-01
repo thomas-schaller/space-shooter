@@ -98,10 +98,18 @@ func run_tests() -> void:
 	check(not is_instance_valid(enemy) and game.score == 100, "Scrolled-world hit awards points")
 	var projectile: Area2D = SHOT.instantiate()
 	projectile.position = view.get_center()
+	projectile.play_bounds = game.world_bounds
 	game.add_child(projectile)
+	player.position.y = game.world_bounds.end.y - 100
+	await step()
+	view = ViewBounds.visible_world_rect(game)
 	projectile.position.y = view.position.y - 20
 	await step()
-	check(not is_instance_valid(projectile), "Scrolled projectile cleanup uses world coordinates")
+	check(is_instance_valid(projectile), "Projectile survives outside camera")
+	if is_instance_valid(projectile):
+		projectile.position.y = game.world_bounds.position.y - 13
+		await step()
+		check(not is_instance_valid(projectile), "Projectile removed beyond world top")
 	pickup.position.y = pickup.exit_y + 19
 	await step()
 	check(not is_instance_valid(pickup), "Scrolled pickup cleanup works")

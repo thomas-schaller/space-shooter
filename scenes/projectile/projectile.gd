@@ -2,13 +2,14 @@ extends Area2D
 
 const ViewBounds = preload("res://scripts/view_bounds.gd")
 var exit_y: float
+var play_bounds: Rect2
 
 const Enemy = preload("res://scenes/enemy/enemy.gd")
 
 @export var speed: float = 700.0
 
 func _ready() -> void:
-	exit_y = ViewBounds.visible_world_rect(self).position.y
+	exit_y = play_bounds.position.y if play_bounds.has_area() else ViewBounds.visible_world_rect(self).position.y
 
 
 func _physics_process(delta: float) -> void:
