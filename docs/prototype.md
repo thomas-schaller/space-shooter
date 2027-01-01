@@ -150,3 +150,7 @@ L’utilisateur demande un déplacement sans transition, plutôt qu’une réapp
 Validation F5 : maintenir gauche plusieurs dizaines de secondes puis inverser à droite, vérifier l’absence de saut du vaisseau, de la caméra et du décor. Tester tirs, soins, Game Over et Rejouer après ce déplacement.
 
 Le déplacement continu et la nouvelle limite de pénalité ont été essayés et confirmés fonctionnels par l’utilisateur avant publication.
+
+## v0.3.0 — Coopération locale
+
+[ADR-0012](adr/0012-cooperation.md) : menu, commandes distinctes et persistantes, deux joueurs dans un seul monde, partage du score, réanimation et séparation verticale dynamique. Le réseau est une évolution ultérieure ; les armes multiples restent hors périmètre de cette livraison. Recette : [validation](validation.md).

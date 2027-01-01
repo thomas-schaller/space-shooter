@@ -14,8 +14,8 @@ func _ready() -> void:
 	exit_y = ViewBounds.visible_world_rect(self).end.y
 
 
-func spawn_at_top() -> void:
-	var screen: Rect2 = ViewBounds.visible_world_rect(self)
+func spawn_at_top(view: Rect2 = Rect2()) -> void:
+	var screen: Rect2 = view if view.has_area() else ViewBounds.visible_world_rect(self)
 	exit_y = screen.end.y
 	var min_x: float = screen.position.x + HALF_SIZE.x
 	var max_x: float = screen.end.x - HALF_SIZE.x

@@ -58,7 +58,7 @@ func _on_fire_timer_timeout() -> void:
 	if is_queued_for_deletion():
 		return
 	var screen: Rect2 = ViewBounds.visible_world_rect(self)
-	if not screen.has_point(global_position):
+	if not (get_parent().enemy_is_visible(global_position) if get_parent().has_method("enemy_is_visible") else screen.has_point(global_position)):
 		return
 	var projectile = EnemyProjectileScene.instantiate()
 	get_parent().add_child(projectile)

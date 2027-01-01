@@ -48,3 +48,9 @@ La suite world_wrap_test.gd teste désormais le déplacement continu au-delà de
 ## Validation utilisateur avant publication
 
 L’utilisateur a confirmé le fonctionnement du déplacement horizontal continu sans transition, ainsi que la perte de points à la sortie basse de la zone jouable. La publication sur GitHub est autorisée. Les essais matériels détaillés et l’équilibrage restent suivis dans #9.
+
+## Coopération locale — ADR-0012
+
+Godot 4.8 headless : exécuter `bash tests/run_tests.sh`. La suite `local_coop_test.gd` couvre les commandes indépendantes (clavier et affectation logique des manettes), la persistance des touches, les deux vues partageant le World2D, l'hystérésis, la séparation sur les deux axes, les flèches partenaire, le score, les paramètres de réanimation, la fin de partie et le redémarrage coopératif.
+
+Recette manuelle restant à réaliser : démarrage par le menu, clavier partagé AZERTY et QWERTY, modification puis relance, clavier/manette et deux manettes physiques, écran partagé et séparé à différentes tailles, étoiles et triangles rouges dans chaque vue, flèche orange du partenaire neutralisé, sauvetage sous le feu, reprise puis Game Over. Aucun essai visuel ou matériel n'est déclaré validé par les contrôles headless.

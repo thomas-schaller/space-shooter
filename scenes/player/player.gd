@@ -8,6 +8,11 @@ signal died
 
 var movement_bounds: Rect2
 var health: int
+var cooperative: bool = false
+var input_prefix: String = ""
+var invulnerability_remaining: float = 0.0
+var revival_progress: float = 0.0
+var normal_color: Color = Color.WHITE
 
 
 const PROJECTILE_SCENE: PackedScene = preload("res://scenes/projectile/projectile.tscn")
@@ -20,18 +25,22 @@ const PROJECTILE_SCENE: PackedScene = preload("res://scenes/projectile/projectil
 
 func _ready() -> void:
 	health = max_health
+	sprite.modulate = normal_color
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
+	invulnerability_remaining = maxf(0.0, invulnerability_remaining - delta)
+	if health > 0:
+		sprite.modulate = normal_color.lerp(Color.WHITE, 0.65) if invulnerability_remaining > 0.0 else normal_color
 	if health <= 0:
 		return
 	var direction: Vector2 = Input.get_vector(
-		"move_left", "move_right", "move_up", "move_down"
+		input_prefix + "move_left", input_prefix + "move_right", input_prefix + "move_up", input_prefix + "move_down"
 	)
 	velocity = direction * speed
 	move_and_slide()
 	keep_inside_world()
-	if Input.is_action_pressed("fire") and fire_timer.is_stopped():
+	if Input.is_action_pressed(input_prefix + "fire") and fire_timer.is_stopped():
 		fire()
 
 
@@ -54,14 +63,20 @@ func fire() -> void:
 
 
 func take_damage(amount: int) -> void:
-	if amount <= 0 or health <= 0 or is_queued_for_deletion():
+	if amount <= 0 or health <= 0 or is_queued_for_deletion() or invulnerability_remaining > 0.0:
 		return
 
 	health = maxi(0, health - amount)
 	health_changed.emit(health, max_health)
 	if health == 0:
+		velocity = Vector2.ZERO
+		if cooperative:
+			sprite.modulate = Color(0.55, 0.35, 0.2)
+			# Neutralized ships are ignored by enemy/pickup callbacks (health == 0).
+			fire_timer.stop()
 		died.emit()
-		queue_free()
+		if not cooperative:
+			queue_free()
 
 
 func heal(amount: int) -> void:
@@ -71,4 +86,13 @@ func heal(amount: int) -> void:
 	if next_health == health:
 		return
 	health = next_health
+	health_changed.emit(health, max_health)
+
+func revive(amount: int, immunity: float) -> void:
+	if not cooperative or health > 0 or is_queued_for_deletion():
+		return
+	health = clampi(amount, 1, max_health)
+	invulnerability_remaining = immunity
+	revival_progress = 0.0
+	sprite.modulate = normal_color
 	health_changed.emit(health, max_health)

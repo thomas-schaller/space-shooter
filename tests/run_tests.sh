@@ -6,7 +6,7 @@ trap 'rm -rf -- "$test_dir"' EXIT
 export XDG_DATA_HOME="$test_dir/userdata"
 export SPACE_SHOOTER_TEST_USERDATA=1
 mkdir -p "$XDG_DATA_HOME"
-for suite in player_movement player_shooting enemy_spawn projectile_collision player_health hud_health health_pickup score game_over camera_scroll world_wrap offscreen_enemy_indicators enemy_shooting; do
+for suite in player_movement player_shooting enemy_spawn projectile_collision player_health hud_health health_pickup score game_over camera_scroll world_wrap offscreen_enemy_indicators enemy_shooting local_coop; do
   godot --headless --path "$project_dir" --log-file "$test_dir/$suite.log" --script "res://tests/${suite}_test.gd"
 done
 # Separate processes verify the default user:// location survives application exit.
