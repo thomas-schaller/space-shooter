@@ -15,3 +15,5 @@ Chaque décision durable reçoit un numéro stable, une date, un statut, un cont
 - [ADR-0010 — Tirs ennemis](0010-tirs-ennemis.md) : ticket #18.
 
 - [ADR-0011 — Génération spatiale et variabilité des ennemis](0011-generation-ennemis.md) : ticket #20.
+
+- [ADR-0012 — Coopération locale puis réseau](0012-cooperation.md) : décision acceptée, livraison locale en cours.

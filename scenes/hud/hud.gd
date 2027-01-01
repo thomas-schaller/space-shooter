@@ -25,3 +25,7 @@ func _on_restart_button_pressed() -> void:
 func update_score(current_score: int, record: int) -> void:
 	$ScoreLabel.text = "Score : %d   |   Record : %d" % [current_score, record]
 	$GameOver/Panel/Content/ScoreSummary.text = "Score : %d   |   Record : %d" % [current_score, record]
+
+
+func _on_menu_button_pressed() -> void:
+	get_tree().change_scene_to_file.call_deferred("res://scenes/menu/menu.tscn")
